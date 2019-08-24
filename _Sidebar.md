@@ -1,0 +1,12 @@
+[Home](https://github.com/phil14052/CustomCobbleGen/wiki)
+
+[Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
+
+[Commands & Permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions)
+
+[Configuration](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration)
+> [Config.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#configyml)
+>
+> [Lang.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#langyml)
+>
+> [Players.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#dataplayersyml)
