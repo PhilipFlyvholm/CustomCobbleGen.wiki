@@ -10,3 +10,5 @@
 > [Lang.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#langyml)
 >
 > [Players.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#dataplayersyml)
+
+[Placeholders & PlaceholderAPI-support](https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support)
