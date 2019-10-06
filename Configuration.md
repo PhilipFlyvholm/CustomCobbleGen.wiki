@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.0 By phil14052
+# CustomCobbleGen! Version: 1.2.0 By phil14052
 debug: false
 options:
   money:
@@ -10,6 +10,7 @@ options:
   gui:
     showBarrierBlockIfLocked: false
     hideInfoIfLocked: false
+    confirmpurchases: true
   disabled:
     worlds:
     - world_nether
@@ -38,6 +39,8 @@ tiers:
       icon: IRON_BLOCK
       price:
         money: 2000
+        items:
+          COBBLESTONE: 64
       contains:
         COBBLESTONE: 50
         COAL_ORE: 30
@@ -72,6 +75,7 @@ tiers:
         COAL_ORE: 35
         IRON_ORE: 30
         DIAMOND_ORE: 10
+
 ```
 ### How to edit?
 _Coming soon_
@@ -79,8 +83,7 @@ _Coming soon_
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.0 By Phil14052
-admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
+# CustomCobbleGen! Version: 1.2.0 By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -111,6 +114,7 @@ player:
   - '&3/%command% admin&8 - Shows list of admin commands'
   - '&8&l&m---------------------'
 gui:
+  prefix: '&3&lCustomCobbleGen menu'
   buy: '&aClick to buy'
   can-not-afford: '&cCan''t afford'
   selected: '&aSelected'
@@ -125,17 +129,25 @@ gui:
     xp:
       afford: '&a%tier_price_xp% exp levels'
       expensive: '&c%tier_price_xp% exp levels'
+    items:
+      top:
+        afford: '&aItems needed:'
+        expensive: '&cItems needed:'
+      list:
+        afford: '&a%s1 x %s2'
+        expensive: '&c%s1 x %s2'
   item:
     name: '&6&l%tier_name%'
     lore:
       title: '&8&lThis tier will give the following results'
       result: '&8%result_name%: &o%result_percentage%'
-  prefix: '&3&lCustomCobbleGen menu'
-  home:
-    title: '&6Home'
-  no-permission:
-    lore: '&cYou do not have the right permissions to use this gesture'
-    title: '&cNo permission'
+  confirm:
+    cancel:
+      name: '&cCancel'
+      lore: '&8Click to cancel the purchase'
+    buy:
+      name: '&aBuy'
+      lore: '&8Click to confirm the purchase'
 no-tiers-defined: '&cThere are no tiers defined in the config'
 money-format: '###,###,###,###,###.##'
 tier-changed: You have now selected the %selected_tier_name% tier
@@ -144,9 +156,13 @@ player-already-owns-tier: The player already owns this tier
 tier-given: Tier has been given to the player
 tier-gotten: You have unlocked a new tier
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
+admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
 ```
+
 ### How to edit
-Edit each line to your preferences. Some lines do not have an `'` in each end of the the text. This is since they don't use any special characters such as `#` or `&`. If you are going to use these and the text does not contain a `'` on each end, then please add these on each end of the text. You can check you lang.yml for errors on this page: [http://yaml-online-parser.appspot.com](http://yaml-online-parser.appspot.com)
+Edit each line to your preferences. You can use the placeholder described here: [https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support](https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support)
+
+Some lines do not have a `'`at each end of the text. This is since they don't use any special characters such as `#` or `&`. If you are going to use these and the text does not contain a `'` on each end, then please add these to each end of the text. You can check you lang.yml for errors on this page: [http://yaml-online-parser.appspot.com](http://yaml-online-parser.appspot.com)
 
 # data/players.yml
 ## Example file
