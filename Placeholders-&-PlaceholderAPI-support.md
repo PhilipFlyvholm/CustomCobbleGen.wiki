@@ -15,6 +15,7 @@ Placeholder | Result
 `%tier_class%` | Returns the class of the tier specified
 `%tier_price_money%` | Returns the amount of money needed to buy the tier specified
 `%tier_price_xp%` | Returns the amount of XP needed to buy the tier specified
+`%tier_price_level%` | Returns the island level required to buy the tier specified
 
 
 # PlaceholderAPI placeholders
@@ -27,5 +28,7 @@ Placeholder | Result
 `%customcobblegen_selected_tier_class%` | Returns the currently selected tier class
 `%customcobblegen_selected_tier_price_money%` | Returns the amount of money needed to buy the tier
 `%customcobblegen_selected_tier_price_xp%` | Returns the amount of XP needed to buy the tier
+`%customcobblegen_selected_tier_price_level%` | Returns the island level required to buy the tier
+`%customcobblegen_selected_tier_price_items%` | Returns the items needed to buy the tier
 
 Full list of placeholders that can be used with PlaceholderAPI is here: [https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders](https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders)
