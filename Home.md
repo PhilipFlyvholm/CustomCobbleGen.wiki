@@ -1,7 +1,8 @@
 # Welcome to the CustomCobbleGen wiki!
 Here you can find info about the commands, permissions and other useful stuff about the plugin.
 
-Pages:
+## Pages:
+
 [Home](https://github.com/phil14052/CustomCobbleGen/wiki)
 
 [Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
