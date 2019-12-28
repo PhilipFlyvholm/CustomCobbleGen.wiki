@@ -107,7 +107,8 @@ _Example tier:_
         COBBLESTONE: 90 <-- 90% chance of spawning cobblestone
         COAL_ORE: 10 <-- 10% chance of spawning coal ore
 ```
-_Required steps_
+_Required steps:_
+
 The tier system is split up in `groups`. By default, there is a `default` group and a `vip` group. The `default` group has all the tiers available to everyone. This group is **required**. The first tier in this group is also given automatically to new users. The `vip` is an **optional** group. This group can be removed without affecting the plugin. The name can also be changed and an unlimited amount of groups like this can be added. The tiers in this group are only available for players with the `customcobblegen.generator.vip` See [Command-and-permissions#custom-permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions#custom-permissions) for more info.
 
 Each tier in a group needs to have a tier level. The tier levels also need to be in numerical order. It can't go from 0 to 2.
@@ -115,7 +116,8 @@ The name of the tier should be a text. If there includes a number or special cha
 
 The contains tag contains a list of the results the tier can give. Each item on the list is build up like this: `MATERIAL: CHANCE`. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names. The chance can be a number between 0 and 100. The total of all the results chances needs to equal 100!
 
-_Optional steps_
+_Optional steps:_
+
 The icon needs to be a valid material name. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
 
 The price/requirement system works by adding a `price` section to the tier. A price can both be a "price" or a "requirement". But they go under the same system. The only difference is that a price removes stuff from the player afterward. For example, a money price will remove X amount from your balance. Here you have the following options:
