@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.2.0 By phil14052
+# CustomCobbleGen! Version: 1.2.2 By phil14052
 debug: false
 options:
   money:
@@ -76,14 +76,61 @@ tiers:
         IRON_ORE: 30
         DIAMOND_ORE: 10
 
+
 ```
 ### How to edit?
-_Coming soon_
+**Edit options:**
+
+The options are made to be easy to edit. With all options, besides the disabled option, you should only change between true and false.
+
+| Option name  | Description |
+| ------------- | ------------- |
+| Debug  | Enabling this option will display debug messages in the console. Enable this if errors occur.  |
+| Money -> format  | Enabling this will format money depending on the format given in lang.yml  |
+| GUI -> showBarrierBlockIfLocked | Enabling this will display a barrier block in the GUI instead of the tier block if the tier is locked.  |
+| GUI -> hideInfoIfLocked | Enabling this will hide the info about a tier in the GUI if the tier is locked.  |
+| GUI -> confirmpurchases | Enabling this will add a GUI to confirm a purchase of a tier  |
+| Disabled -> worlds | This is a list of worlds that should not be affected by the plugin  |
+
+**Edit tiers:**
+
+_Example tier:_
+
+```
+  default: <-- Groups name **REQUIRED**
+    '0': <-- Tier level **REQUIRED**
+      name: Default <-- Tier name **REQUIRED**
+      icon: COBBLESTONE <- Block used in the GUI **OPTIONAL**
+      price: <-- Requirements/prices to buy a tier
+        money: 0 <-- Money price **OPTIONAL**
+      contains: <-- Results **REQUIRED**
+        COBBLESTONE: 90 <-- 90% chance of spawning cobblestone
+        COAL_ORE: 10 <-- 10% chance of spawning coal ore
+```
+_Required steps_
+The tier system is split up in `groups`. By default, there is a `default` group and a `vip` group. The `default` group has all the tiers available to everyone. This group is **required**. The first tier in this group is also given automatically to new users. The `vip` is an **optional** group. This group can be removed without affecting the plugin. The name can also be changed and an unlimited amount of groups like this can be added. The tiers in this group are only available for players with the `customcobblegen.generator.vip` See [Command-and-permissions#custom-permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions#custom-permissions) for more info.
+
+Each tier in a group needs to have a tier level. The tier levels also need to be in numerical order. It can't go from 0 to 2.
+The name of the tier should be a text. If there includes a number or special characters, then there needs to be a `'` around the name. Such as `name: '&4VIP2'`.
+
+The contains tag contains a list of the results the tier can give. Each item on the list is build up like this: `MATERIAL: CHANCE`. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names. The chance can be a number between 0 and 100. The total of all the results chances needs to equal 100!
+
+_Optional steps_
+The icon needs to be a valid material name. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
+
+The price/requirement system works by adding a `price` section to the tier. A price can both be a "price" or a "requirement". But they go under the same system. The only difference is that a price removes stuff from the player afterward. For example, a money price will remove X amount from your balance. Here you have the following options:
+
+| Name | Type | Info |
+| ------------- | ------------- | ------------- |
+| money | Price | This will remove X amogunt of money from the players balance to buy a tier. This depends on [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin.  |
+| xp | Price | This will remove X amount of XP levels from the player |
+| items | Price | This will remove items from the player's inventory.  This requires a list of items. (See default config.yml under "default.2" for example) |
+| level | Requirement only | This will check the player's current island level. Requires BentoBox or uSkyBlock  |
 
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.2.0 By Phil14052
+# CustomCobbleGen! Version: 1.2.2 By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -129,6 +176,9 @@ gui:
     xp:
       afford: '&a%tier_price_xp% exp levels'
       expensive: '&c%tier_price_xp% exp levels'
+    level:
+      achieved: '&aLevel %tier_price_level% island required'
+      not-achieved: '&cLevel %tier_price_level% island required'
     items:
       top:
         afford: '&aItems needed:'
@@ -157,6 +207,7 @@ tier-given: Tier has been given to the player
 tier-gotten: You have unlocked a new tier
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
 admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
+
 ```
 
 ### How to edit
