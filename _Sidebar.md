@@ -2,6 +2,8 @@
 
 [Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
 
+[How to configure tiers](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+
 [Commands & Permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions)
 
 [Configuration](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration)
