@@ -4,6 +4,8 @@
 
 [How to configure tiers](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
 
+[Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
+
 [Commands & Permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions)
 
 [Configuration](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration)
@@ -12,5 +14,7 @@
 > [Lang.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#langyml)
 >
 > [Players.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#dataplayersyml)
+>
+> [Signs.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#datasignsyml)
 
 [Placeholders & PlaceholderAPI-support](https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support)
