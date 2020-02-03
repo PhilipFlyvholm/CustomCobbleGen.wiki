@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.2.2 By phil14052
+# CustomCobbleGen! Version: 1.2.4 By phil14052
 debug: false
 options:
   money:
@@ -11,6 +11,8 @@ options:
     showBarrierBlockIfLocked: false
     hideInfoIfLocked: false
     confirmpurchases: true
+  signs:
+    enabled: true
   disabled:
     worlds:
     - world_nether
@@ -132,7 +134,7 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.2.2 By Phil14052
+# CustomCobbleGen! Version: 1.2.4 By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -156,7 +158,7 @@ player:
   plugin-help:
   - '&8&l&m---------------------'
   - ' '
-  - '&3{CustomCobbleGen} - &8Help'
+  - '&3CustomCobbleGen - &8Help'
   - '&3/%command%&8 - Show the GUI'
   - '&3/%command% help&8 - Shows the help menu'
   - '&3/%command% tier&8 - Shows the currently selected tier'
@@ -207,8 +209,34 @@ tier-purchased: You have now purchased the %selected_tier_name% tier
 player-already-owns-tier: The player already owns this tier
 tier-given: Tier has been given to the player
 tier-gotten: You have unlocked a new tier
+tier-not-purchased: '&cYou have not unlocked this tier yet'
+tier-not-found: '&cTier not found'
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
 admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
+signs:
+  GUI:
+    '0': '&3CustomCobbleGen'
+    '1': ' '
+    '2': '&lClick to open'
+    '3': '&lthe GUI'
+  select:
+    '0': '&3CustomCobbleGen'
+    '1': ' '
+    '2': '&lClick to select'
+    '3': '&a&l%tier_name%'
+  not-valid:
+    '0': '&3CustomCobbleGen'
+    '1': ''
+    '2': '&cNot a valid sign'
+    '3': ''
+  no-permission:
+    '0': '&3CustomCobbleGen'
+    '1': '&cYou do not have'
+    '2': '&cpermissions to'
+    '3': '&ccreate this sign'
+  success: Successfully created a clickable sign
+  deleted: '&cSign deleted'
+
 
 ```
 
@@ -220,7 +248,7 @@ Some lines do not have a `'`at each end of the text. This is since they don't us
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.0 By Phil14052
+# CustomCobbleGen! Version: 1.2-4 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
@@ -235,6 +263,17 @@ players:
       VIP:
       - 0
       - 2
+```
+### How to edit
+This file is not made to be edited, which means that it will likely try to reset itself to the state it had before editing. If you want to edit it then I recommend looking at the example above and using this website ([http://yaml-online-parser.appspot.com](http://yaml-online-parser.appspot.com)) to check if the file is edited correctly. If you want to edit it but need help then contact me on Spigot or Github
+
+# data/signs.yml
+## Example file
+```
+# CustomCobbleGen! Version: 1.2.4 By Phil14052
+# IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
+signs: 
+- '[world,61.0,63.0,-1004.0,GUI]'
 ```
 ### How to edit
 This file is not made to be edited, which means that it will likely try to reset itself to the state it had before editing. If you want to edit it then I recommend looking at the example above and using this website ([http://yaml-online-parser.appspot.com](http://yaml-online-parser.appspot.com)) to check if the file is edited correctly. If you want to edit it but need help then contact me on Spigot or Github
