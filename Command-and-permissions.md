@@ -1,5 +1,6 @@
 The main command in the plugin is `/cobblegen`, but this command has three aliases that can replace the main command. These aliases are:
 * `/cobblegenerator`
+* `/ccg`
 * `/oregen`
 * `/oregenerator`
 
