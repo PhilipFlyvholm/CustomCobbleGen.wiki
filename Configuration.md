@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.2.4 By phil14052
+# CustomCobbleGen! Version: 1.2.5 By phil14052
 debug: false
 options:
   money:
@@ -134,7 +134,9 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.2.4 By Phil14052
+# CustomCobbleGen! Version: 1.2.5 By Phil14052
+tier-not-locked: '&cThis tier is locked. Buy the previous tier first.'
+tier-cant-afford: '&cYou can not afford this tier'
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -214,6 +216,11 @@ tier-not-found: '&cTier not found'
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
 admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
 signs:
+  buy:
+    '0': '&3CustomCobbleGen'
+    '1': ''
+    '2': '&lClick to buy'
+    '3': '&a&l%tier_name%'
   GUI:
     '0': '&3CustomCobbleGen'
     '1': ' '
@@ -236,8 +243,6 @@ signs:
     '3': '&ccreate this sign'
   success: Successfully created a clickable sign
   deleted: '&cSign deleted'
-
-
 ```
 
 ### How to edit
@@ -248,7 +253,7 @@ Some lines do not have a `'`at each end of the text. This is since they don't us
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.2-4 By Phil14052
+# CustomCobbleGen! Version: 1.2-5 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
@@ -270,7 +275,7 @@ This file is not made to be edited, which means that it will likely try to reset
 # data/signs.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.2.4 By Phil14052
+# CustomCobbleGen! Version: 1.2.5 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 signs: 
 - '[world,61.0,63.0,-1004.0,GUI]'
