@@ -30,6 +30,8 @@ Permissions | Usage
 `customcobblegen.signs.use.*` | `Gives permission to use all types of signs`
 `customcobblegen.signs.use.gui` | `Gives permission to use the GUI signs`
 `customcobblegen.signs.use.select` | `Gives permission to use the select signs`
+`customcobblegen.signs.use.buy` | `Gives permission to use the buy signs`
 `customcobblegen.signs.create.*` | `Gives permission to create/remove all types of signs`
 `customcobblegen.signs.create.gui` | `Gives permission to create/removethe GUI signs`
 `customcobblegen.signs.create.select` | `Gives permission to create/remove the select signs`
+`customcobblegen.signs.create.buy` | `Gives permission to create/remove the buy signs`
