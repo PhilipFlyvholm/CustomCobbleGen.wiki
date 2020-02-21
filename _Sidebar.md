@@ -6,6 +6,8 @@
 
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
+[Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation)
+
 [Commands & Permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions)
 
 [Configuration](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration)
