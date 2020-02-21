@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.2.5 By phil14052
+# CustomCobbleGen! Version: 1.2.7 By phil14052
 debug: false
 options:
   money:
@@ -13,6 +13,8 @@ options:
     confirmpurchases: true
   signs:
     enabled: true
+  automation:
+    pistons: false
   disabled:
     worlds:
     - world_nether
@@ -77,8 +79,6 @@ tiers:
         COAL_ORE: 35
         IRON_ORE: 30
         DIAMOND_ORE: 10
-
-
 ```
 ### How to edit?
 **Edit options:**
@@ -253,7 +253,7 @@ Some lines do not have a `'`at each end of the text. This is since they don't us
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.2-5 By Phil14052
+# CustomCobbleGen! Version: 1.2.7 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
@@ -268,6 +268,8 @@ players:
       VIP:
       - 0
       - 2
+    pistons:
+    - world:-18.0:65.0:66.0
 ```
 ### How to edit
 This file is not made to be edited, which means that it will likely try to reset itself to the state it had before editing. If you want to edit it then I recommend looking at the example above and using this website ([http://yaml-online-parser.appspot.com](http://yaml-online-parser.appspot.com)) to check if the file is edited correctly. If you want to edit it but need help then contact me on Spigot or Github
