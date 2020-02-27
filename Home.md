@@ -7,7 +7,11 @@ Here you can find info about the commands, permissions and other useful stuff ab
 
 [Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
 
-[How to configure tiers](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+[How to configure tiers & generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+
+[Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
+
+[Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation)
 
 [Commands & Permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions)
 
@@ -17,5 +21,7 @@ Here you can find info about the commands, permissions and other useful stuff ab
 > [Lang.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#langyml)
 >
 > [Players.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#dataplayersyml)
+>
+> [Signs.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#datasignsyml)
 
 [Placeholders & PlaceholderAPI-support](https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support)
