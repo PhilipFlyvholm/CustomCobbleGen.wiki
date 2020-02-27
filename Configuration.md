@@ -2,9 +2,14 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.2.7 By phil14052
+# CustomCobbleGen! Version: 1.2.8 By phil14052
 debug: false
 options:
+  playerSearchRadius: 4.0
+  generationModes:
+    '0':
+      firstBlock: water
+      secondBlock: lava
   money:
     format: true
   gui:
@@ -93,6 +98,8 @@ The options are made to be easy to edit. With all options, besides the disabled 
 | GUI -> hideInfoIfLocked | Enabling this will hide the info about a tier in the GUI if the tier is locked.  |
 | GUI -> confirmpurchases | Enabling this will add a GUI to confirm a purchase of a tier  |
 | Disabled -> worlds | This is a list of worlds that should not be affected by the plugin  |
+| playerSearchRadius | This is the radius the cobblestone generator will look for players if it finds it necessary or if the config says it should. Mostly used for when replacing water and lava with other blocks |
+| generationModes | See "Edit generation modes"
 
 **Edit tiers:**
 
@@ -109,6 +116,7 @@ _Example tier:_
         COBBLESTONE: 90 <-- 90% chance of spawning cobblestone
         COAL_ORE: 10 <-- 10% chance of spawning coal ore
 ```
+
 _Required steps:_
 
 The tier system is split up in `groups`. By default, there is a `default` group and a `vip` group. The `default` group has all the tiers available to everyone. This group is **required**. The first tier in this group is also given automatically to new users. The `vip` is an **optional** group. This group can be removed without affecting the plugin. The name can also be changed and an unlimited amount of groups like this can be added. The tiers in this group are only available for players with the `customcobblegen.generator.vip` See [Command-and-permissions#custom-permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions#custom-permissions) for more info.
@@ -122,7 +130,7 @@ _Optional steps:_
 
 The icon needs to be a valid material name. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
 
-The price/requirement system works by adding a `price` section to the tier. A price can both be a "price" or a "requirement". But they go under the same system. The only difference is that a price removes stuff from the player afterward. For example, a money price will remove X amount from your balance. Here you have the following options:
+The price/requirement system works by adding a `price` section to the tier. A price can both be a "price" or a "requirement". But they go under the same system. The only difference is that a price removes stuff from the player afterwards. For example, a money price will remove X amount from your balance. Here you have the following options:
 
 | Name | Type | Info |
 | ------------- | ------------- | ------------- |
@@ -130,6 +138,9 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 | xp | Price | This will remove X amount of XP levels from the player |
 | items | Price | This will remove items from the player's inventory.  This requires a list of items. (See default config.yml under "default.2" for example) |
 | level | Requirement only | This will check the player's current island level. Requires BentoBox or uSkyBlock  |
+
+** Edit generation modes **
+COMING SOON
 
 # Lang.yml
 ## Default lang.yml
