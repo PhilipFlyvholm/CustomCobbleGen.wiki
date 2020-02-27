@@ -134,13 +134,36 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 
 | Name | Type | Info |
 | ------------- | ------------- | ------------- |
-| money | Price | This will remove X amogunt of money from the players balance to buy a tier. This depends on [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin.  |
+| money | Price | This will remove X amount of money from the players balance to buy a tier. This depends on [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin.  |
 | xp | Price | This will remove X amount of XP levels from the player |
 | items | Price | This will remove items from the player's inventory.  This requires a list of items. (See default config.yml under "default.2" for example) |
 | level | Requirement only | This will check the player's current island level. Requires BentoBox or uSkyBlock  |
 
-** Edit generation modes **
-COMING SOON
+**Edit generation modes**
+
+```
+  options:
+    generatorModes:
+      '0': <-- MODE NAME / IDENTIFIER **REQUIRED**
+        firstBlock: water <-- The first type of block used in the generator **REQUIRED**
+        secondBlock: lava <-- The second type of block used in the generator **REQUIRED**
+        searchForPlayersNearby: false <-- Wheater the plugin needs to search for players needby when using this generator. It is needed for custom generators. By default, it will automatically test what would be the best solution. But can be forced. **OPTIONAL** (I recommend not setting this setting)
+```
+
+If you want to add a new generator mode, then you just need to copy from the identifier and its children. Then give it a new unique identifer such as '1'. And start editing the settings. The first block and second block need to contain one liquid, meaning that both blocks can not be a block other than water and lava. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
+
+Example of added generator mode:
+
+```
+  options:
+    generatorModes:
+      '0':
+        firstBlock: water
+        secondBlock: lava
+      '1':
+        firstBlock: water
+        secondBlock: diamond_block
+```
 
 # Lang.yml
 ## Default lang.yml
