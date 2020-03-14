@@ -19,4 +19,6 @@
 >
 > [Signs.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#datasignsyml)
 
+[Tier descriptions](https://github.com/phil14052/CustomCobbleGen/wiki/Tier-descriptions)
+
 [Placeholders & PlaceholderAPI-support](https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support)
