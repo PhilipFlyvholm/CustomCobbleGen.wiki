@@ -12,7 +12,7 @@ Commands | Permissions | Usage
 `/cobblegen help` | `None` | `Shows all the non-admin commands`
 `/cobblegen tier` | `customcobblegen.tier` | `Shows your current tier`
 `/cobblegen tier (player)` | `customcobblegen.tier.other` | `Shows the current tier of a given player`
-`/cobblegen admin` | `customcobblegen.admin` | `Shows the usages of the admin command`
+`/cobblegen admin` | `customcobblegen.admin` | `Opens the admin gui (if enabled)`
 `/cobblegen admin reload` | `customcobblegen.admin.reload` | `Reloads the plugin config.yml, lang.yml and the data folder`
 `/cobblegen admin forcesave` | `customcobblegen.admin.forcesave` | `Forces the server to save the data/players.yml file`
 `/cobblegen admin settier (Player) (Class) (Level)` | `customcobblegen.admin.settier` | `Sets the current tier for a specific player`
