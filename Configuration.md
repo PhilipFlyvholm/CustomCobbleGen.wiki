@@ -2,13 +2,14 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.4.0 By phil14052
+# CustomCobbleGen! Version: 1.4.1 By phil14052
 debug: false
 options:
   generationModes:
     '0':
-      firstBlock: water
-      secondBlock: lava
+      blocks:
+      - WATER
+      - LAVA
   playerSearchRadius: 4.0
   money:
     format: true
@@ -17,12 +18,15 @@ options:
     hideInfoIfLocked: false
     confirmpurchases: true
     admingui: true
+    seperateClassesByLines: true
+    centerTiers: true
   signs:
     enabled: true
   automation:
     pistons: false
   disabled:
     worlds:
+    - world
     - world_nether
     - world_the_end
 tiers:
@@ -98,6 +102,11 @@ The options are made to be easy to edit. With all options, besides the disabled 
 | GUI -> showBarrierBlockIfLocked | Enabling this will display a barrier block in the GUI instead of the tier block if the tier is locked.  |
 | GUI -> hideInfoIfLocked | Enabling this will hide the info about a tier in the GUI if the tier is locked.  |
 | GUI -> confirmpurchases | Enabling this will add a GUI to confirm a purchase of a tier  |
+| GUI -> admingui| Enabling this will show an admin GUI when doing /ccg admin  |
+| GUI -> centerTiers | Enabling this will try to center tiers in the GUI  |
+| GUI -> seperateClassesByLines| Enabling this will separate classes with a new line  |
+| automation -> pistons| See [Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation) |
+| signs -> enabled| Will enable signs - See [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs) |
 | Disabled -> worlds | This is a list of worlds that should not be affected by the plugin  |
 | playerSearchRadius | This is the radius the cobblestone generator will look for players if it finds it necessary or if the config says it should. Mostly used for when replacing water and lava with other blocks |
 | generationModes | See "Edit generation modes"
@@ -111,6 +120,7 @@ _Example tier:_
     '0': <-- Tier level **REQUIRED**
       name: Default <-- Tier name **REQUIRED**
       icon: COBBLESTONE <- Block used in the GUI **OPTIONAL**
+      permission: customcobblegen.crateLoot <-- This will add a extra permission needed to use this tier. **OPTIONAL**
       price: <-- Requirements/prices to buy a tier
         money: 0 <-- Money price **OPTIONAL**
       contains: <-- Results **REQUIRED**
@@ -146,10 +156,18 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 ```
   options:
     generatorModes:
-      '0': <-- MODE NAME / IDENTIFIER **REQUIRED**
-        firstBlock: water <-- The first type of block used in the generator **REQUIRED**
-        secondBlock: lava <-- The second type of block used in the generator **REQUIRED**
-        searchForPlayersNearby: false <-- Wheater the plugin needs to search for players needby when using this generator. It is needed for custom generators. By default, it will automatically test what would be the best solution. But can be forced. **OPTIONAL** (I recommend not setting this setting)
+      'defaultCobbleStone': <-- MODE NAME / IDENTIFIER **REQUIRED**
+        blocks: <-- What blocks are needed? These blocks positions do not matter
+          - WATER <-- Needs water
+          - LAVA <-- Needs lava
+        searchForPlayersNearby: false <-- Whether or not the plugin needs to FORCE search for players nearby when using this generator. It is needed for custom generators. By default, it will automatically test what would be the best solution. But can be forced. **OPTIONAL** (I recommend not setting this setting)
+      'basaltGenerator': <-- MODE NAME / IDENTIFIER **REQUIRED**
+        blocks: <-- What blocks are needed? These blocks positions do not matter
+          - LAVA <-- Needs lava
+          - BLUE_ICE<-- Needs blue ice
+        fixedBlocks: <-- What blocks are needed and need to be at a specific position? You can use the faces UP, DOWN, WEST, EAST, SOUTH and NORTH.
+          DOWN: SOUL_SOIL <-- THE BLOCK UNDERNEATH NEEDS TO BE SOUL_SOIL.
+        searchForPlayersNearby: false <-- Whether or not the plugin needs to FORCE search for players nearby when using this generator. It is needed for custom generators. By default, it will automatically test what would be the best solution. But can be forced. **OPTIONAL** (I recommend not setting this setting)
 ```
 
 If you want to add a new generator mode, then you just need to copy from the identifier and its children. Then give it a new unique identifer such as '1'. And start editing the settings. The first block and second block need to contain one liquid, meaning that both blocks can not be a block other than water and lava. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
@@ -157,20 +175,30 @@ If you want to add a new generator mode, then you just need to copy from the ide
 Example of added generator mode:
 
 ```
-  options:
-    generatorModes:
-      '0':
-        firstBlock: water
-        secondBlock: lava
-      '1':
-        firstBlock: water
-        secondBlock: diamond_block
+options:
+  generationModes:
+    '0':
+      blocks:
+      - WATER
+      - LAVA
+    '1':
+      fixedBlocks:
+        WEST: REDSTONE_BLOCK
+      blocks:
+      - WATER
+      - DIAMOND_BLOCK
+    '2':
+      fixedBlocks:
+        DOWN: SOUL_SOIL
+      blocks:
+      - LAVA
+      - BLUE_ICE
 ```
 
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.4.0 By Phil14052
+# CustomCobbleGen! Version: 1.4.1 By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -181,8 +209,7 @@ no-tier-selected:
   self: '&cYou have not selected a tier yet'
   other: '&c%player_name% has not selected a tier yet'
 show-tier:
-  self: You have currently selected level %selected_tier_class% in %selected_tier_level%
-    class
+  self: You have currently selected level %selected_tier_class% in %selected_tier_level% class
   other: '%player_name% has currently selected level %selected_tier_class% in %selected_tier_level%
     class'
 tier-change-success: '&aSuccessfully changed %player_name% tier to %selected_tier_class%
@@ -248,6 +275,7 @@ gui:
       - '&7- config.yml'
       - '&7- lang.yml'
       - '&7- data/players.yml'
+      - '&7- data/signs.yml'
     forcesave:
       title: '&6&lForce save'
       lore:
@@ -274,6 +302,10 @@ gui:
       - '&8Sets the current tier for a player'
       - '&r '
       - '&cThis will not purchase a tier'
+    createtier:
+      title: '&6&lCreate a new tier'
+      lore:
+      - '&8Create a new tier with a GUI'
     no-permission:
       title: '&4&lNo permission'
       lore: '&cYou do not have the %s1 permission'
@@ -307,6 +339,54 @@ gui:
     title: '&4&lClose'
     lore:
     - '&cClick to close the inventory'
+  create:
+    title: '&4&lCCG: &cCreating a tier'
+    info:
+      required: '&c**REQUIRED**'
+      emptyList: '&aNone'
+    class:
+      title: '&6&lTier class'
+      lore:
+      - '&8Define the tier class'
+      - '&r'
+      - '&7Current: &a%s1'
+    level:
+      title: '&6&lTier level'
+      lore:
+      - '&8Define the tier level'
+      - '&r'
+      - '&7Current: &a%s1'
+    icon:
+      title: '&6&lTier icon'
+      lore:
+      - '&8Define the tier icon material'
+      - '&r'
+      - '&7Current: &a%s1'
+    name:
+      title: '&6&lTier name'
+      lore:
+      - '&8Define the tier displayname'
+      - '&r'
+      - '&7Current: &a%s1'
+    results:
+      title: '&6&lTier results'
+      lore:
+      - '&8Define the results of the tier'
+      - '&r'
+      - '&7Current:'
+    requirements:
+      title: '&6&lTier requirements'
+      lore:
+      - '&8Define the requirements for the tier'
+      - '&r'
+      - '&7Currently &a%s1&7 requrirements in use'
+    description:
+      title: '&6&lTier description'
+      lore:
+      - '&8Define the description of the tier'
+      - '&cWill replace displayed results in the GUI'
+      - '&r'
+      - '&7Current:'
 no-tiers-defined: '&cThere are no tiers defined in the config'
 money-format: '###,###,###,###,###.##'
 tier-changed: You have now selected the %selected_tier_name% tier
@@ -320,6 +400,41 @@ tier-not-found: '&cTier not found'
 tier-cant-afford: '&cYou can not afford this tier'
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
 admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
+chatinput:
+  invalid:
+    default: '&4%s1 &cis a invalid input'
+    no-space: '&cSpaces are not allowed'
+    no-number: '&4%s1&c is not a valid number!'
+    unknown-material: '&4%s1&c is not a valid material!'
+  info:
+    class:
+    - '&7Editing tier &aclass'
+    - '&7Write the tier &aclass&7 in chat'
+    - '&cSpaces are not allowed'
+    icon:
+    - '&7Editing tier &aicon'
+    - '&7Write the tier &aicon material name&7 in chat'
+    - '&cUse Bukkit material names!'
+    level:
+    - '&7Editing tier &alevel'
+    - '&7Write the tier &alevel&7 in chat'
+    - '&cPositive numbers or zero only!'
+    name:
+    - '&7Editing tier &aname'
+    - '&7Write the tier &aname&7 in chat'
+    - '&cSpaces and colors are allowed!'
+    description:
+    - '&7Editing tier &adescription'
+    - '&7Write the tier &adescription&7 in chat'
+    - '&7Write &a%s1&7 for new line '
+    - '&cSpaces and colors are allowed!'
+    - '&cWrite &4&l"%s2"&c to delete description'
+    CANCEL: '&cWrite &4&l"%s1" &c to cancel'
+    results:
+      material:
+      - '&7Editing result &amaterial'
+      - '&7Write the result &amaterial name'
+      - '&cUse Bukkit material names!'
 signs:
   GUI:
     '0': '&3CustomCobbleGen'
@@ -358,7 +473,7 @@ Some lines do not have a `'` at each end of the text. This is since they don't u
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.4.0 By Phil14052
+# CustomCobbleGen! Version: 1.4.1 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
@@ -382,7 +497,7 @@ This file is not made to be edited, which means that it will likely try to reset
 # data/signs.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.2.5 By Phil14052
+# CustomCobbleGen! Version: 1.4.1 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 signs: 
 - '[world,61.0,63.0,-1004.0,GUI]'
