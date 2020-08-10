@@ -7,7 +7,11 @@ Here you can find info about the commands, permissions and other useful stuff ab
 
 [Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
 
-[How to configure tiers & generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+[How to configure tiers](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+
+[Hot to configure generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#edit-generation-modes)
+
+[How to override the basalt generator](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
 
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
@@ -27,3 +31,5 @@ Here you can find info about the commands, permissions and other useful stuff ab
 [Tier descriptions](https://github.com/phil14052/CustomCobbleGen/wiki/Tier-descriptions)
 
 [Placeholders & PlaceholderAPI-support](https://github.com/phil14052/CustomCobbleGen/wiki/Placeholders-&-PlaceholderAPI-support)
+
+[API](https://github.com/phil14052/CustomCobbleGen/wiki/API)
