@@ -3,6 +3,8 @@ The main command in the plugin is `/cobblegen`, but this command has three alias
 * `/ccg`
 * `/oregen`
 * `/oregenerator`
+* `/generator`
+* `/gen`
 
 In the following section will the main command be used, but can be replaced by the aliases in-game.
 
@@ -18,6 +20,7 @@ Commands | Permissions | Usage
 `/cobblegen admin settier (Player) (Class) (Level)` | `customcobblegen.admin.settier` | `Sets the current tier for a specific player`
 `/cobblegen admin givetier (Player) (Class) (Level)` | `customcobblegen.admin.givetier` | `Adds a specific tier to a players purchased tiers list`
 `/cobblegen admin forcebuy (Player) (Class) (Level)` | `customcobblegen.admin.forcebuy` | `Forces a player to buy a tier even if the player can't afford the tier`
+`/cobblegen admin withdraw (Player) (Class) (Level)` | `customcobblegen.admin.withdraw` | `Withdraws a purchased and/or a selected tier from a player`
 
 ## Custom permissions
 The plugin gives the ability to make tier "classes". This can, for example, be a VIP class. A custom class is all class besides the "default" class. These classes are only accessible with the right permissions. The permissions are dynamic and change depending on the class name. The custom permission is `customcobblegen.generator.custom` where ytou replace the "custom" part with the class name. For example, if you had a VIP class for all the people with a VIP rank, then you add the `customcobblegen.generator.vip` permissions to their rank.
