@@ -127,7 +127,7 @@ _Example tier:_
       name: Default <-- Tier name **REQUIRED**
       icon: COBBLESTONE <- Block used in the GUI **OPTIONAL**
       permission: customcobblegen.crateLoot <-- This will add a extra permission needed to use this tier. **OPTIONAL**
-      supportedMode: '0' <-- If specified then it will only work on a certain generator mode. Specified with the generator id **OPTIONAL**
+      supportedGenerationMode: '0' <-- If specified then it will only work on a certain generator mode. Specified with the generator id **OPTIONAL**
       price: <-- Requirements/prices to buy a tier
         money: 0 <-- Money price **OPTIONAL**
       contains: <-- Results **REQUIRED**
@@ -149,7 +149,7 @@ _Optional steps:_
 
 The icon needs to be a valid material name. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
 
-If you would like to only add support for a specific type of generator then you add the `supportedMode: 'id' `option. Where the id is the id of the generator
+If you would like to only add support for a specific type of generator then you add the `supportedGenerationMode: 'id' `option. Where the id is the id of the generator
 
 The price/requirement system works by adding a `price` section to the tier. A price can both be a "price" or a "requirement". But they go under the same system. The only difference is that a price removes stuff from the player afterwards. For example, a money price will remove X amount from your balance. Here you have the following options:
 
