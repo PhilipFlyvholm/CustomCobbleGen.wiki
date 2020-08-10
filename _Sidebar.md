@@ -6,6 +6,8 @@
 
 [Hot to configure generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#edit-generation-modes)
 
+[How to override the basalt generator](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
+
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
 [Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation)
