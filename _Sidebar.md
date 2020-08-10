@@ -2,7 +2,9 @@
 
 [Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
 
-[How to configure tiers & generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+[How to configure tiers](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+
+[Hot to configure generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#edit-generation-modes)
 
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
