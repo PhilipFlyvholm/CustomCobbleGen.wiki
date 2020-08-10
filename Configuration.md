@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.4.1 By phil14052
+# CustomCobbleGen! Version: 1.4.2 By phil14052
 debug: false
 options:
   generationModes:
@@ -10,6 +10,8 @@ options:
       blocks:
       - WATER
       - LAVA
+      displayName: Cobblestone generator
+      fallback: COBBLESTONE
   playerSearchRadius: 4.0
   money:
     format: true
@@ -20,14 +22,15 @@ options:
     admingui: true
     seperateClassesByLines: true
     centerTiers: true
+    showSupportedModes: true
   signs:
     enabled: true
   automation:
     pistons: false
+  supportWaterloggedBlocks: true
+  saveOnTierPurchase: true
   disabled:
     worlds:
-    - world
-    - world_nether
     - world_the_end
 tiers:
   default:
@@ -105,10 +108,13 @@ The options are made to be easy to edit. With all options, besides the disabled 
 | GUI -> admingui| Enabling this will show an admin GUI when doing /ccg admin  |
 | GUI -> centerTiers | Enabling this will try to center tiers in the GUI  |
 | GUI -> seperateClassesByLines| Enabling this will separate classes with a new line  |
+| GUI -> showSupportedModes | Enabling this will show add info in the lore to which generator modes the tiers support. Recommended if you have multiple generator modes. True by default  |
 | automation -> pistons| See [Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation) |
 | signs -> enabled| Will enable signs - See [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs) |
 | Disabled -> worlds | This is a list of worlds that should not be affected by the plugin  |
 | playerSearchRadius | This is the radius the cobblestone generator will look for players if it finds it necessary or if the config says it should. Mostly used for when replacing water and lava with other blocks |
+| supportWaterloggedBlocks | Whether or not to check waterlogged blocks as WATER instead of for example a stair block |
+| saveOnTierPurchase | Whether or not save the players.yml on tier purchase. Recommended for small servers |
 | generationModes | See "Edit generation modes"
 
 **Edit tiers:**
@@ -121,6 +127,7 @@ _Example tier:_
       name: Default <-- Tier name **REQUIRED**
       icon: COBBLESTONE <- Block used in the GUI **OPTIONAL**
       permission: customcobblegen.crateLoot <-- This will add a extra permission needed to use this tier. **OPTIONAL**
+      supportedMode: '0' <-- If specified then it will only work on a certain generator mode. Specified with the generator id **OPTIONAL**
       price: <-- Requirements/prices to buy a tier
         money: 0 <-- Money price **OPTIONAL**
       contains: <-- Results **REQUIRED**
@@ -142,6 +149,8 @@ _Optional steps:_
 
 The icon needs to be a valid material name. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
 
+If you would like to only add support for a specific type of generator then you add the `supportedMode: 'id' `option. Where the id is the id of the generator
+
 The price/requirement system works by adding a `price` section to the tier. A price can both be a "price" or a "requirement". But they go under the same system. The only difference is that a price removes stuff from the player afterwards. For example, a money price will remove X amount from your balance. Here you have the following options:
 
 | Name | Type | Info |
@@ -151,22 +160,28 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 | items | Price | This will remove items from the player's inventory.  This requires a list of items. (See default config.yml under "default.2" for example) |
 | level | Requirement only | This will check the player's current island level. Requires BentoBox or uSkyBlock  |
 
-**Edit generation modes**
+### Edit generation modes
 
 ```
   options:
     generatorModes:
-      'defaultCobbleStone': <-- MODE NAME / IDENTIFIER **REQUIRED**
+      '0': <-- MODE ID / IDENTIFIER **REQUIRED** (FROM VERSION 1.4.2 IT NEEDS TO BE A POSITIVE NUMBER)
+        displayName: 'Cobblestone generator' **OPTIONAL but recommended** <- This is the name of the generator that will be shown in GUIs
+        fallback: COBBLESTONE **OPTIONAL** <-- This is the material that will be used if no tier is selected
         blocks: <-- What blocks are needed? These blocks positions do not matter
           - WATER <-- Needs water
           - LAVA <-- Needs lava
         searchForPlayersNearby: false <-- Whether or not the plugin needs to FORCE search for players nearby when using this generator. It is needed for custom generators. By default, it will automatically test what would be the best solution. But can be forced. **OPTIONAL** (I recommend not setting this setting)
-      'basaltGenerator': <-- MODE NAME / IDENTIFIER **REQUIRED**
+      '1': <-- MODE ID / IDENTIFIER **REQUIRED** (FROM VERSION 1.4.2 IT NEEDS TO BE A POSITIVE NUMBER)
+        displayName: 'Basalt generator' **OPTIONAL but recommended**
+        fallback: SOUL_SAND **OPTIONAL** <-- This is the material that will be used if no tier is selected
         blocks: <-- What blocks are needed? These blocks positions do not matter
           - LAVA <-- Needs lava
           - BLUE_ICE<-- Needs blue ice
         fixedBlocks: <-- What blocks are needed and need to be at a specific position? You can use the faces UP, DOWN, WEST, EAST, SOUTH and NORTH.
           DOWN: SOUL_SOIL <-- THE BLOCK UNDERNEATH NEEDS TO BE SOUL_SOIL.
+        disabledWorlds: <-- List of worlds this generator can't be used in. If for example you have the worlds: world, world_nether and world_the_end and you wanted to override a basalt generator then it can be a good idea not to override it in the world called world since it will probably not be used there and then you get your players to the nether
+          - world
         searchForPlayersNearby: false <-- Whether or not the plugin needs to FORCE search for players nearby when using this generator. It is needed for custom generators. By default, it will automatically test what would be the best solution. But can be forced. **OPTIONAL** (I recommend not setting this setting)
 ```
 
@@ -178,6 +193,7 @@ Example of added generator mode:
 options:
   generationModes:
     '0':
+      fallback: COBBLESTONE
       blocks:
       - WATER
       - LAVA
@@ -188,6 +204,10 @@ options:
       - WATER
       - DIAMOND_BLOCK
     '2':
+      disabledWorlds:
+        - world
+        - world_the_end
+      fallback: SOUL_SAND
       fixedBlocks:
         DOWN: SOUL_SOIL
       blocks:
@@ -198,7 +218,7 @@ options:
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.4.1 By Phil14052
+# CustomCobbleGen! Version: 1.4.2 By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -209,8 +229,8 @@ no-tier-selected:
   self: '&cYou have not selected a tier yet'
   other: '&c%player_name% has not selected a tier yet'
 show-tier:
-  self: You have currently selected level %selected_tier_class% in %selected_tier_level% class
-  other: '%player_name% has currently selected level %selected_tier_class% in %selected_tier_level%
+  self: You have currently selected level %selected_tier_level% in %selected_tier_class% class
+  other: '%player_name% has currently selected level %selected_tier_level% in %selected_tier_class%
     class'
 tier-change-success: '&aSuccessfully changed %player_name% tier to %selected_tier_class%
   %selected_tier_level%'
@@ -259,6 +279,7 @@ gui:
     lore:
       title: '&8&lThis tier will give the following results'
       result: '&8%result_name%: &o%result_percentage%'
+      supportedMode: '&8Supports generator: &6&l&o%tier_supported_mode%'
   confirm:
     cancel:
       name: '&cCancel'
@@ -392,6 +413,13 @@ money-format: '###,###,###,###,###.##'
 tier-changed: You have now selected the %selected_tier_name% tier
 tier-purchased: You have now purchased the %selected_tier_name% tier
 player-already-owns-tier: The player already owns this tier
+player-does-not-own-tier: The player does not own this tier
+tier-unselected-success:
+  self: '&aTier unselected for player'
+  other: '&cYour currently selected tier has been unselected by an admin'
+tier-unpurchased-success:
+  self: '&aTier withdrawen from player'
+  other: '&cA tier owned by you has been withdrawen by an admin'
 tier-given: Tier has been given to the player
 tier-gotten: You have unlocked a new tier
 tier-not-purchased: '&cYou have not purchased this tier yet'
@@ -399,7 +427,8 @@ tier-not-locked: '&cThis tier is locked. Buy the previous tier first.'
 tier-not-found: '&cTier not found'
 tier-cant-afford: '&cYou can not afford this tier'
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
-admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy]'
+admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy,
+  withdraw]'
 chatinput:
   invalid:
     default: '&4%s1 &cis a invalid input'
@@ -463,6 +492,13 @@ signs:
     '3': '&ccreate this sign'
   success: Successfully created a clickable sign
   deleted: '&cSign deleted'
+placeholders:
+  response:
+    owned: owned
+    not-owned: not owned
+placeholder:
+  response:
+    all: ALL
 ```
 
 ### How to edit
@@ -473,13 +509,14 @@ Some lines do not have a `'` at each end of the text. This is since they don't u
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.4.1 By Phil14052
+# CustomCobbleGen! Version: 1.4.2 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
     selected: // Their selected tier by class and level
-      class: DEFAULT
-      level: 2
+      '0': 
+        class: DEFAULT
+        level: 2
     purchased: // Their purchased tiers
       DEFAULT:
       - 0
