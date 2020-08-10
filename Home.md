@@ -11,7 +11,7 @@ Here you can find info about the commands, permissions and other useful stuff ab
 
 [Hot to configure generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#edit-generation-modes)
 
-[How to override the basalt generator](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
+[**How to override the basalt generator**](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
 
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
