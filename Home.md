@@ -7,11 +7,11 @@ Here you can find info about the commands, permissions and other useful stuff ab
 
 [Installation](https://github.com/phil14052/CustomCobbleGen/wiki/Installation)
 
-[How to configure tiers](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
+[_How to configure tiers_](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#how-to-edit)
 
-[Hot to configure generator modes](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#edit-generation-modes)
+[_Hot to configure generator modes_](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#edit-generation-modes)
 
-[**How to override the basalt generator**](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
+[_How to override the basalt generator_](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
 
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
@@ -19,7 +19,7 @@ Here you can find info about the commands, permissions and other useful stuff ab
 
 [Commands & Permissions](https://github.com/phil14052/CustomCobbleGen/wiki/Command-and-permissions)
 
-[Configuration](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration)
+[**Configuration**](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration)
 > [Config.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#configyml)
 >
 > [Lang.yml](https://github.com/phil14052/CustomCobbleGen/wiki/Configuration#langyml)
