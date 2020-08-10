@@ -10,16 +10,19 @@ Placeholder | Result
 `%selected_tier_class%` | Returns the currently selected tier class
 `%selected_tier_price_money%` | Returns the amount of money needed to buy the tier
 `%selected_tier_price_xp%` | Returns the amount of XP needed to buy the tier
+`%selected_tier_price_level%` | Returns the amount of levels needed to buy the tier
+`%selected_tier_supported_mode%` | Returns the supported generator mode if specified
 `%tier_level%` | Returns the level of the tier specified
 `%tier_name%` | Returns the name of the tier specified
 `%tier_class%` | Returns the class of the tier specified
 `%tier_price_money%` | Returns the amount of money needed to buy the tier specified
 `%tier_price_xp%` | Returns the amount of XP needed to buy the tier specified
 `%tier_price_level%` | Returns the island level required to buy the tier specified
+`%tier_supported_mode%` | Returns the supported generator mode if specified
 
 
 # PlaceholderAPI placeholders
-The PlaceholderAPI can be used by all plugins that support PlaceholderAPI.
+The PlaceholderAPI can be used by all plugins that support PlaceholderAPI and can also be used in the lang.yml file and in tier descriptions.
 
 Placeholder | Result
 --- | ---
@@ -30,5 +33,7 @@ Placeholder | Result
 `%customcobblegen_selected_tier_price_xp%` | Returns the amount of XP needed to buy the tier
 `%customcobblegen_selected_tier_price_level%` | Returns the island level required to buy the tier
 `%customcobblegen_selected_tier_price_items%` | Returns the items needed to buy the tier
+`%customcobblegen_selected_tier_supported_mode%` | Returns the supported generator mode if specified
+`%customcobblegen_is_tier_<CLASS>_<LEVEL>_purchased%` | Returns the supported generator mode if specified
 
 Full list of placeholders that can be used with PlaceholderAPI is here: [https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders](https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders)
