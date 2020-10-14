@@ -8,6 +8,8 @@
 
 [How to override the basalt generator](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-override-basalt-generator)
 
+[How to use a per island unlocked tiers system](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-use-per-island-unlocked-tiers)
+
 [Signs](https://github.com/phil14052/CustomCobbleGen/wiki/Signs)
 
 [Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation)
