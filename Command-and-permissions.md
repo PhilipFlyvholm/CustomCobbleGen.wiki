@@ -10,7 +10,7 @@ In the following section will the main command be used, but can be replaced by t
 
 Commands | Permissions | Usage
 --- | --- | --- 
-`/cobblegen` | `None` | `Shows the main GUI to choose between the different tiers`
+`/cobblegen` | `None by default but you can add it in the config` | `Shows the main GUI to choose between the different tiers`
 `/cobblegen help` | `None` | `Shows all the non-admin commands`
 `/cobblegen tier` | `customcobblegen.tier` | `Shows your current tier`
 `/cobblegen tier (player)` | `customcobblegen.tier.other` | `Shows the current tier of a given player`
