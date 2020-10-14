@@ -2,36 +2,8 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.4.2 By phil14052
+# CustomCobbleGen! Version: 1.4.4-BETA By phil14052
 debug: false
-options:
-  generationModes:
-    '0':
-      blocks:
-      - WATER
-      - LAVA
-      displayName: Cobblestone generator
-      fallback: COBBLESTONE
-  playerSearchRadius: 4.0
-  money:
-    format: true
-  gui:
-    showBarrierBlockIfLocked: false
-    hideInfoIfLocked: false
-    confirmpurchases: true
-    admingui: true
-    seperateClassesByLines: true
-    centerTiers: true
-    showSupportedModes: true
-  signs:
-    enabled: true
-  automation:
-    pistons: false
-  supportWaterloggedBlocks: true
-  saveOnTierPurchase: true
-  disabled:
-    worlds:
-    - world_the_end
 tiers:
   default:
     '0':
@@ -92,6 +64,49 @@ tiers:
         COAL_ORE: 35
         IRON_ORE: 30
         DIAMOND_ORE: 10
+options:
+  playerSearchRadius: 4.0
+  auto-save:
+    enabled: false
+    delay-in-sec: 300
+  money:
+    format: true
+  gui:
+    permissionNeeded: false
+    showBarrierBlockIfLocked: true
+    hideInfoIfLocked: false
+    confirmpurchases: true
+    admingui: true
+    seperateClassesByLines: true
+    centerTiers: true
+    showSupportedModes: true
+  signs:
+    enabled: true
+  islands:
+    usePerIslandUnlockedGenerators: false
+    sendMessagesToTeam: true
+    onlyOwnerCan:
+      buy: false
+      select: false
+    useIslandBalance: false
+  automation:
+    pistons: false
+  supportWaterloggedBlocks: true
+  saveOnTierPurchase: true
+  removeGravity: false
+  disabled:
+    worlds:
+    - world_the_end
+  generationModes:
+    '0':
+      blocks:
+      - WATER
+      - LAVA
+      displayName: Cobblestone generator
+      fallback: COBBLESTONE
+      particleEffect: SMOKE_LARGE
+      generationSound: ENTITY_EXPERIENCE_ORB_PICKUP
+
 ```
 ### How to edit?
 **Edit options:**
@@ -116,6 +131,13 @@ The options are made to be easy to edit. With all options, besides the disabled 
 | supportWaterloggedBlocks | Whether or not to check waterlogged blocks as WATER instead of for example a stair block |
 | saveOnTierPurchase | Whether or not save the players.yml on tier purchase. Recommended for small servers |
 | generationModes | See "Edit generation modes"
+| islands -> usePerIslandUnlockedGenerators | See [How to use the per island unlocked tier system](https://github.com/phil14052/CustomCobbleGen/wiki/How-to-use-per-island-unlocked-tiers)
+| islands -> onlyOwnerCan -> buy | Whether or not only the owner/leader of the island should be able to buy/upgrade tiers
+| islands -> onlyOwnerCan -> select | Whether or not only the owner/leader of the island should be able to select tiers
+| islands -> sendMessagesToTeam | Whether or not the whole island gets a message on tier buy/select/upgrade
+| islands -> useIslandBalance | Whether or not to use the balance of the island. Only works with supported plugins.
+| auto-save -> enabled | Whether or not to save the player data automatically every x seconds
+| auto-save -> delay-in-sec | The amount of seconds between save (default is 5 min (300 seconds))
 
 **Edit tiers:**
 
@@ -187,6 +209,13 @@ The price/requirement system works by adding a `price` section to the tier. A pr
 
 If you want to add a new generator mode, then you just need to copy from the identifier and its children. Then give it a new unique identifer such as '1'. And start editing the settings. The first block and second block need to contain one liquid, meaning that both blocks can not be a block other than water and lava. See [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) for a list of valid material names.
 
+You can also edit particles and sound on the generation of a block. With the options particleEffect (See [https://github.com/ByteZ1337/ParticleLib/blob/master/src/main/java/xyz/xenondevs/particle/ParticleEffect.java](https://github.com/ByteZ1337/ParticleLib/blob/master/src/main/java/xyz/xenondevs/particle/ParticleEffect.java) and generationSound (See [https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html)). 
+Example:
+```
+      particleEffect: SMOKE_LARGE
+      generationSound: ENTITY_EXPERIENCE_ORB_PICKUP
+```
+
 Example of added generator mode:
 
 ```
@@ -218,7 +247,7 @@ options:
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.4.2 By Phil14052
+# CustomCobbleGen! Version: 1.4.4-BETA By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -229,7 +258,8 @@ no-tier-selected:
   self: '&cYou have not selected a tier yet'
   other: '&c%player_name% has not selected a tier yet'
 show-tier:
-  self: You have currently selected level %selected_tier_level% in %selected_tier_class% class
+  self: You have currently selected level %selected_tier_level% in %selected_tier_class%
+    class
   other: '%player_name% has currently selected level %selected_tier_level% in %selected_tier_class%
     class'
 tier-change-success: '&aSuccessfully changed %player_name% tier to %selected_tier_class%
@@ -245,15 +275,19 @@ player:
   - '&3/%command%&8 - Show the GUI'
   - '&3/%command% help&8 - Shows the help menu'
   - '&3/%command% tier&8 - Shows the currently selected tier'
+  - '&3/%command% upgrade&8 - Upgrade to the next tier'
   - '&3/%command% admin&8 - Shows list of admin commands'
   - '&8&l&m---------------------'
+  has-no-island: '&cCreate a island to control generators'
 gui:
   prefix: '&3&lCustomCobbleGen menu'
   main:
     buy: '&aClick to buy'
+    buy-leader-only: '&cOnly leaders of the island can buy'
     can-not-afford: '&cCan''t afford'
     selected: '&aSelected'
     select: '&aClick to select'
+    select-leader-only: '&cOnly leaders of the island can select'
   locked:
     missing-permission: '&cLocked - Missing permissions'
     prev-unowned: '&cLocked - Buy the previous level first'
@@ -287,6 +321,10 @@ gui:
     buy:
       name: '&aBuy'
       lore: '&8Click to confirm the purchase'
+  upgrade:
+    title: '&6&lChoose a tier to upgrade'
+    lore:
+      upgrade: '&aClick to upgrade'
   admin:
     title: '&4&lCCG: &cAdmin'
     reload:
@@ -323,6 +361,13 @@ gui:
       - '&8Sets the current tier for a player'
       - '&r '
       - '&cThis will not purchase a tier'
+    withdraw:
+      title: '&6&lWithdraw tier from player'
+      lore:
+      - '&8Withdraws a purchased tier from a player'
+      - '&r '
+      - '&cAlso deselects tier if selected'
+      select: '&aClick to withdraw tier'
     createtier:
       title: '&6&lCreate a new tier'
       lore:
@@ -410,8 +455,11 @@ gui:
       - '&7Current:'
 no-tiers-defined: '&cThere are no tiers defined in the config'
 money-format: '###,###,###,###,###.##'
-tier-changed: You have now selected the %selected_tier_name% tier
-tier-purchased: You have now purchased the %selected_tier_name% tier
+tier-changed: You have now selected the %tier_name% tier
+tier-changed-team: '%player_name% changed the islands selected tier to %tier_name%'
+tier-purchased: You have now purchased the %tier_name% tier
+tier-purchased-team: '%player_name% purchased the tier %tier_name% for the island'
+tier-upgraded-team: '%player_name% upgraded the selected tier'
 player-already-owns-tier: The player already owns this tier
 player-does-not-own-tier: The player does not own this tier
 tier-unselected-success:
@@ -426,6 +474,13 @@ tier-not-purchased: '&cYou have not purchased this tier yet'
 tier-not-locked: '&cThis tier is locked. Buy the previous tier first.'
 tier-not-found: '&cTier not found'
 tier-cant-afford: '&cYou can not afford this tier'
+no-upgrades-available: '&aYou do not have any upgrades available'
+upgrade-not-purchasable: '&cYou do not fulfill the requirements to upgrade:'
+upgrade-not-purchasable-money: '&cYou need %tier_price_money%$ to buy the tier'
+upgrade-not-purchasable-xp: '&cYou need %tier_price_xp% XP to buy the tier'
+upgrade-not-purchasable-level: '&cYou need a island level of atleast %tier_price_level%
+  to buy the tier'
+upgrade-not-purchasable-items: '&cYou need %tier_price_items% to buy this tier'
 force-purchased: You have now force bought %selected_tier_name% for %player_name%
 admin-command-usage: '&cUsage: /%command% [reload, forcesave, settier, givetier, forcebuy,
   withdraw]'
@@ -499,6 +554,7 @@ placeholders:
 placeholder:
   response:
     all: ALL
+
 ```
 
 ### How to edit
@@ -509,7 +565,7 @@ Some lines do not have a `'` at each end of the text. This is since they don't u
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.4.2 By Phil14052
+# CustomCobbleGen! Version: 1.4.4 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
@@ -534,7 +590,7 @@ This file is not made to be edited, which means that it will likely try to reset
 # data/signs.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.4.1 By Phil14052
+# CustomCobbleGen! Version: 1.4.4 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 signs: 
 - '[world,61.0,63.0,-1004.0,GUI]'
