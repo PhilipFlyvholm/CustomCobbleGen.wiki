@@ -2,7 +2,7 @@ Here you will get information about how you can configure the plugin and the tie
 # Config.yml
 ## Default config:
 ```
-# CustomCobbleGen! Version: 1.4.4-BETA By phil14052
+# CustomCobbleGen! Version: 1.4.5 By phil14052
 debug: false
 tiers:
   default:
@@ -121,7 +121,7 @@ The options are made to be easy to edit. With all options, besides the disabled 
 | GUI -> hideInfoIfLocked | Enabling this will hide the info about a tier in the GUI if the tier is locked.  |
 | GUI -> confirmpurchases | Enabling this will add a GUI to confirm a purchase of a tier  |
 | GUI -> admingui| Enabling this will show an admin GUI when doing /ccg admin  |
-| GUI -> centerTiers | Enabling this will try to center tiers in the GUI  |
+| GUI -> centerTiers | Enabling this will try to centre tiers in the GUI  |
 | GUI -> seperateClassesByLines| Enabling this will separate classes with a new line  |
 | GUI -> showSupportedModes | Enabling this will show add info in the lore to which generator modes the tiers support. Recommended if you have multiple generator modes. True by default  |
 | automation -> pistons| See [Automation with pistons](https://github.com/phil14052/CustomCobbleGen/wiki/Automation) |
@@ -137,7 +137,7 @@ The options are made to be easy to edit. With all options, besides the disabled 
 | islands -> sendMessagesToTeam | Whether or not the whole island gets a message on tier buy/select/upgrade
 | islands -> useIslandBalance | Whether or not to use the balance of the island. Only works with supported plugins.
 | auto-save -> enabled | Whether or not to save the player data automatically every x seconds
-| auto-save -> delay-in-sec | The amount of seconds between save (default is 5 min (300 seconds))
+| auto-save -> delay-in-sec | The number of seconds between save (default is 5 min (300 seconds))
 
 **Edit tiers:**
 
@@ -216,6 +216,11 @@ Example:
       generationSound: ENTITY_EXPERIENCE_ORB_PICKUP
 ```
 
+Since version 1.4.5 can you also toggle whether or not a generation mode can generate while it is raining. This is meant to be a fun random feature that can be enabled by setting the option:
+```
+      canGenerateWhileRaining: false
+```
+
 Example of added generator mode:
 
 ```
@@ -247,7 +252,7 @@ options:
 # Lang.yml
 ## Default lang.yml
 ```
-# CustomCobbleGen! Version: 1.4.4-BETA By Phil14052
+# CustomCobbleGen! Version: 1.4.5 By Phil14052
 prefix: '&8[&3CustomCobbleGen&8]'
 invalid-args: '&cInvalid args!'
 player-only: '&cSorry but that can only be run by a player!'
@@ -565,7 +570,7 @@ Some lines do not have a `'` at each end of the text. This is since they don't u
 # data/players.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.4.4 By Phil14052
+# CustomCobbleGen! Version: 1.4.5 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 players:
   7afcd112-df38-43c0-810f-5346fb58b671: // UUID of the player
@@ -590,7 +595,7 @@ This file is not made to be edited, which means that it will likely try to reset
 # data/signs.yml
 ## Example file
 ```
-# CustomCobbleGen! Version: 1.4.4 By Phil14052
+# CustomCobbleGen! Version: 1.4.5 By Phil14052
 # IMPORTANT: ONLY EDIT THIS IF YOU KNOW WHAT YOU ARE DOING!!
 signs: 
 - '[world,61.0,63.0,-1004.0,GUI]'
