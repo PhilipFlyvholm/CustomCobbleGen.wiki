@@ -1,4 +1,4 @@
-## THIS GUIDE IS MEANT FOR VERSION 1.4.2 and over of the plugin and version 1.16 and over of Minecraft. It can still be used to understand the system in previous version but some options and material names are not available in the previous versions of the plugin and Minecraft.
+## THIS GUIDE IS MEANT FOR VERSION 1.4.2 OR NEWER of the plugin and version 1.16 and over of Minecraft. It can still be used to understand the system in previous version but some options and material names are not available in the previous versions of the plugin and Minecraft.
 
 There are different ways to override the basalt generator. You can either do so they have the same results and share tiers or you can do so only some tiers work on one type of generator. In this example are we going to make it so the cobblestone generators have they results and the basalt generators have their results.
 
